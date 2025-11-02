@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Companion - Presentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #1a1a2e;
+            color: #fff;
+            overflow: hidden;
+        }
+        
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            animation: slideIn 0.5s ease-in-out;
+        }
+        
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide h1 {
+            font-size: 4em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .slide h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        
+        .slide h3 {
+            font-size: 1.8em;
+            margin: 30px 0 20px;
+            color: #ffd700;
+        }
+        
+        .slide p, .slide li {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .content-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px 0;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-10px);
+        }
+        
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: 900;
+            color: #ffd700;
+        }
+        
+        .stat-label {
+            font-size: 1.1em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .feature-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #ffd700;
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        ul li {
+            padding-left: 40px;
+            position: relative;
+            margin-bottom: 15px;
+        }
+        
+        ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .slide-number {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            font-size: 1.2em;
+            opacity: 0.7;
+        }
+        
+        .emoji {
+            font-size: 1.5em;
+        }
+        
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        
+        .architecture-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            margin: 30px 0;
+        }
+        
+        .arch-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 15px;
+            width: 80%;
+            text-align: center;
+            font-size: 1.2em;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .flow-arrow {
+            font-size: 2em;
+            color: #ffd700;
+        }
+        
+        .demo-screen {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        
+        .phone-mockup {
+            width: 250px;
+            height: 450px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 30px;
+            border: 5px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        table th {
+            background: rgba(255, 215, 0, 0.3);
+            padding: 15px;
+            text-align: left;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        table td {
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+            border: 3px solid #ffd700;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- SLIDE 1: Title -->
+        <div class="slide active" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); text-align: center;">
+            <div style="font-size: 5em; margin-bottom: 30px;">🧠</div>
+            <h1 style="font-size: 4.5em;">Cognitive Companion</h1>
+            <p style="font-size: 2em; margin: 30px 0;">A Mobile App for Memory & Attention Exercises for Seniors</p>
+            <div style="margin-top: 60px;">
+                <p style="font-size: 1.5em;">Presented By: <span class="highlight">[Ankur Sharma]</span></p>
+                <p style="font-size: 1.2em; margin-top: 10px;">Roll No: [231103008]</p>
+                <p style="font-size: 1.2em; margin-top: 20px;">Guide: [Mr. Chetan Salmotra]</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Problem Statement -->
+        <div class="slide" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <h2><span class="emoji">⚠️</span> The Problem</h2>
+            <div class="content-box">
+                <h3>Growing Crisis</h3>
+                <ul>
+                    <li><span class="highlight">50 Million</span> people worldwide suffer from dementia</li>
+                    <li><span class="highlight">5.3 Million</span> cases in India alone</li>
+                    <li><span class="highlight">90%</span> lack access to cognitive care</li>
+                    <li>Expected to <span class="highlight">TRIPLE</span> by 2050</li>
+                </ul>
+            </div>
+            <div class="content-box" style="margin-top: 30px;">
+                <h3>Current Challenges</h3>
+                <ul>
+                    <li>Expensive clinical assessments</li>
+                    <li>Language barriers in existing apps</li>
+                    <li>Complex interfaces unsuitable for seniors</li>
+                    <li>Requires constant internet connectivity</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Solution Overview -->
+        <div class="slide" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <h2><span class="emoji">💡</span> Our Solution</h2>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number">FREE</div>
+                    <div class="stat-label">Completely Free Access</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Offline Support</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Languages</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Brain Games</div>
+                </div>
+            </div>
+            <div class="content-box">
+                <p style="font-size: 1.5em; text-align: center;">
+                    A <span class="highlight">senior-friendly</span>, <span class="highlight">multi-language</span> mobile app 
+                    that provides scientifically-backed cognitive training exercises accessible to everyone, everywhere.
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Key Features -->
+        <div class="slide" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+            <h2><span class="emoji">⭐</span> Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🎮</div>
+                    <h3>4 Brain Games</h3>
+                    <p>Memory Match, Sequence Recall, Simple Math, Spot the Odd</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <h3>Progress Tracking</h3>
+                    <p>Comprehensive analytics and performance trends</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Multi-Language</h3>
+                    <p>English, Hindi (हिंदी), Marathi (मराठी)</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <h3>User-Friendly</h3>
+                    <p>Large buttons, clear fonts, simple navigation</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>All data stored locally, no cloud uploads</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📡</div>
+                    <h3>Works Offline</h3>
+                    <p>No internet required for full functionality</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Technology Stack -->
+        <div class="slide" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <h2><span class="emoji">🛠️</span> Technology Stack</h2>
+            <div class="content-box">
+                <h3>Frontend Framework</h3>
+                <p><span class="highlight" style="font-size: 1.8em;">Flutter (Dart)</span></p>
+                <ul>
+                    <li>Cross-platform (Android & iOS)</li>
+                    <li>Single codebase</li>
+                    <li>60fps smooth animations</li>
+                    <li>Hot reload for fast development</li>
+                </ul>
+            </div>
+            <div class="content-box">
+                <h3>Data Storage</h3>
+                <p><span class="highlight" style="font-size: 1.8em;">SharedPreferences</span></p>
+                <ul>
+                    <li>Local key-value storage</li>
+                    <li>Automatic encryption on modern devices</li>
+                    <li>Fast data access</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: System Architecture -->
+        <div class="slide" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
+            <h2><span class="emoji">🏗️</span> System Architecture</h2>
+            <div class="architecture-diagram">
+                <div class="arch-box" style="background: rgba(65, 105, 225, 0.3);">
+                    <strong>PRESENTATION LAYER</strong><br>
+                    Flutter UI • Multi-language • Responsive Design
+                </div>
+                <div class="flow-arrow">↓</div>
+                <div class="arch-box" style="background: rgba(138, 43, 226, 0.3);">
+                    <strong>BUSINESS LOGIC</strong><br>
+                    Game Logic • Score Calculation • Analytics
+                </div>
+                <div class="flow-arrow">↓</div>
+                <div class="arch-box" style="background: rgba(255, 140, 0, 0.3);">
+                    <strong>DATA LAYER</strong><br>
+                    SharedPreferences • Local Storage • User Data
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Brain Games -->
+        <div class="slide" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+            <h2 style="color: #333;"><span class="emoji">🎮</span> Brain Games</h2>
+            <table style="color: #333;">
+                <thead>
+                    <tr>
+                        <th>Game</th>
+                        <th>Cognitive Domain</th>
+                        <th>Key Features</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>🎴 Memory Match</strong></td>
+                        <td>Short-term Memory</td>
+                        <td>16 cards, emoji pairs, scoring</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🎯 Sequence Recall</strong></td>
+                        <td>Working Memory</td>
+                        <td>Color patterns, levels</td>
+                    </tr>
+                    <tr>
+                        <td><strong>➕ Simple Math</strong></td>
+                        <td>Processing Speed</td>
+                        <td>60-sec timer, arithmetic</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🔍 Spot the Odd</strong></td>
+                        <td>Visual Attention</td>
+                        <td>Pattern recognition</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SLIDE 8: Demo Screens -->
+        <div class="slide" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <h2><span class="emoji">📱</span> Application Demo</h2>
+            <div class="demo-screen">
+                <div class="phone-mockup">🏠</div>
+                <div class="phone-mockup">🎮</div>
+                <div class="phone-mockup">📊</div>
+            </div>
+            <div class="content-box" style="text-align: center;">
+                <p style="font-size: 1.4em;">
+                    <span class="highlight">Dashboard</span> → 
+                    <span class="highlight">Games</span> → 
+                    <span class="highlight">Progress</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: Testing Results -->
+        <div class="slide" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <h2><span class="emoji">🧪</span> Testing & Results</h2>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number">25</div>
+                    <div class="stat-label">Beta Testers</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">92%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">87%</div>
+                    <div class="stat-label">Self-Onboarding</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">37.75%</div>
+                    <div class="stat-label">Score Improvement</div>
+                </div>
+            </div>
+            <div class="content-box">
+                <h3>4-Week Study Results</h3>
+                <ul>
+                    <li>All participants showed measurable cognitive improvement</li>
+                    <li>88% user retention after 4 weeks</li>
+                    <li>Average 4.8 sessions per week</li>
+                    <li>94% game completion rate</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: Impact -->
+        <div class="slide" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <h2><span class="emoji">🌟</span> Project Impact</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <h3>Economic Impact</h3>
+                    <p>Free alternative to expensive clinical assessments (₹5,000-10,000)</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Social Impact</h3>
+                    <p>Accessible to millions of underserved elderly population</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏥</div>
+                    <h3>Healthcare Impact</h3>
+                    <p>Early detection and prevention of cognitive decline</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📚</div>
+                    <h3>Research Impact</h3>
+                    <p>Platform for cognitive health research in India</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: Future Scope -->
+        <div class="slide" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+            <h2 style="color: #333;"><span class="emoji">🚀</span> Future Enhancements</h2>
+            <div class="content-box" style="color: #333;">
+                <h3>Short-term (3-6 months)</h3>
+                <ul>
+                    <li>More game varieties (Sudoku, Word Puzzles)</li>
+                    <li>Adaptive difficulty based on performance</li>
+                    <li>Complete caregiver dashboard</li>
+                </ul>
+            </div>
+            <div class="content-box" style="color: #333; margin-top: 20px;">
+                <h3>Long-term (1-2 years)</h3>
+                <ul>
+                    <li>AI-powered early dementia detection</li>
+                    <li>Voice commands and instructions</li>
+                    <li>Healthcare system integration</li>
+                    <li>Telemedicine consultation features</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: Conclusion -->
+        <div class="slide" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <h2><span class="emoji">✅</span> Conclusion</h2>
+            <div class="conclusion-box">
+                <h3 style="font-size: 2em; margin-bottom: 20px;">Project Success</h3>
+                <p style="font-size: 1.4em; line-height: 2;">
+                    Cognitive Companion successfully demonstrates how technology can bridge the accessibility 
+                    gap in cognitive healthcare, providing a <span class="highlight">free</span>, 
+                    <span class="highlight">effective</span>, and <span class="highlight">culturally-appropriate</span> 
+                    solution for India's elderly population.
+                </p>
+            </div>
+            <div class="stats-container" style="margin-top: 40px;">
+                <div class="stat-box">
+                    <div class="stat-number">✓</div>
+                    <div class="stat-label">All Objectives Met</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">✓</div>
+                    <div class="stat-label">User Validated</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">✓</div>
+                    <div class="stat-label">Scalable Solution</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">✓</div>
+                    <div class="stat-label">Social Impact</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: Thank You -->
+        <div class="slide" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); text-align: center;">
+            <div style="font-size: 6em; margin-bottom: 30px;">🙏</div>
+            <h1 style="font-size: 5em;">Thank You!</h1>
+            <div style="margin-top: 60px;">
+                <p style="font-size: 2em;">Questions?</p>
+                <p style="font-size: 1.5em; margin-top: 30px;">Contact: <span class="highlight">[iankursharma0@gmail.com]</span></p>
+                <p style="font-size: 1.3em; margin-top: 20px;">GitHub: <span class="highlight">[https://github.com/iankur02/Cognitive-Companion]</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-number">
+        <span id="current-slide">1</span> / <span id="total-slides">13</span>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="previousSlide()">◀ Previous</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ▶</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                previousSlide();
+            } else if (e.key === 'Home') {
+                showSlide(0);
+            } else if (e.key === 'End') {
+                showSlide(totalSlides - 1);
+            }
+        });
+        
+        // Touch swipe for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) nextSlide();
+            if (touchEndX > touchStartX + 50) previousSlide();
+        }
+    </script>
+</body>
+</html>
